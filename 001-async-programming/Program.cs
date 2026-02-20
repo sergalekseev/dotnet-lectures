@@ -8,15 +8,23 @@ class Program
 {
     static HttpClient httpClient = new HttpClient();
 
-    static void Main(string[] args)
+    static string[] urls = {
+        "http://ipv4.download.thinkbroadband.com/5MB.zip",
+        "http://ipv4.download.thinkbroadband.com/10MB.zip",
+        "http://ipv4.download.thinkbroadband.com/20MB.zip",
+        "http://ipv4.download.thinkbroadband.com/50MB.zip"
+    };
+
+    static async Task Main(string[] args)
     {
+        httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36");
+
         Stopwatch sw = Stopwatch.StartNew();
 
-        // Synchronous download (blocks)
-        DownloadFileSync("https://www.gutenberg.org/files/84/84-0.txt");
-        DownloadFileSync("https://www.gutenberg.org/files/768/768-0.txt");
-        DownloadFileSync("https://www.gutenberg.org/files/2701/2701-0.txt");
-        DownloadFileSync("https://www.gutenberg.org/files/1342/1342-0.txt");
+        foreach (string url in urls)
+        {
+            DownloadFileSync(url);
+        }
 
         sw.Stop();
         Console.WriteLine($"All files downloaded. Time: {sw.Elapsed.TotalSeconds} sec.");
