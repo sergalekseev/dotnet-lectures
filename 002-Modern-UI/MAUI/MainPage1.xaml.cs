@@ -6,12 +6,10 @@ namespace MAUI
 {
     public partial class MainPage1 : ContentPage
     {
-        private readonly MainViewModel _viewModel;
-
         public MainPage1()
         {
             InitializeComponent();
-            BindingContext = _viewModel = new MainViewModel();
+            BindingContext = new MainViewModel();
         }
     }
 
